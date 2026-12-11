@@ -1,0 +1,14 @@
+/* Painel lateral de agendamento: <dialog> nativo (foco preso, Esc fecha, foco volta ao botão). Entra da direita. */
+.painel { position: fixed; inset: 0 0 0 auto; width: min(480px, 100%); height: 100%; max-height: none; max-width: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--tinta); overflow: visible; }
+.painel::backdrop { background: rgb(0 52 61 / 0.42); opacity: 0; transition: opacity 0.45s var(--c-out); }
+.painel.is-aberto::backdrop { opacity: 1; }
+.painel__caixa { display: flex; flex-direction: column; gap: 20px; height: 100%; padding: 28px clamp(24px, 3vw, 40px) calc(28px + env(safe-area-inset-bottom)); background: var(--papel); overflow-y: auto; border-radius: var(--raio) 0 0 var(--raio); box-shadow: -30px 0 80px -40px rgb(0 52 61 / 0.6); }
+.painel__cabeca { display: flex; align-items: center; justify-content: space-between; }
+.painel__cabeca .rotulo { margin: 0; }
+.painel__fechar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linha-forte); transition: background-color var(--t-s) var(--c-out); }
+@media (hover: hover) { .painel__fechar:hover { background: var(--branco); } }
+.painel__titulo { margin-top: 12px; font-size: clamp(28px, 3vw, 36px); font-weight: 600; line-height: 1.12; letter-spacing: -0.035em; color: var(--profundo); }
+.painel__texto { color: var(--muted); }
+.painel__form { display: grid; gap: 16px; margin-top: 8px; }
+.painel__form .botao { width: 100%; justify-content: space-between; }
+.painel__completo { justify-self: start; font-size: 15px; }

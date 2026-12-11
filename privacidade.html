@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aviso de privacidade · Clínica Médica Santa Izabel</title>
+  <meta name="description" content="Como a Clínica Médica Santa Izabel trata os dados pessoais enviados pelo site.">
+  <meta name="theme-color" content="#f4f5f7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { if (sessionStorage.getItem('csi-passagem')) { d.classList.add('chegando'); sessionStorage.removeItem('csi-passagem'); } } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__csiViva) d.classList.remove('js', 'chegando'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #f4f5f7; color: #17343a; }
+    html.chegando { background: #00343d; }
+    body { margin: 0; }
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/agendamento-site.css">
+</head>
+<body class="pag-doc">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <!-- @secao icones -->
+  <!-- @secao _aviso-demo -->
+  <!-- @secao topo-agendamento -->
+
+  <main class="doc" id="conteudo">
+    <div class="wrap">
+      <article class="doc__corpo">
+        <p class="rotulo">Privacidade</p>
+        <h1>Aviso de privacidade</h1>
+        <p class="doc__selo"><svg class="ic" aria-hidden="true" focusable="false"><use href="#u-alerta"/></svg><span>Última atualização: dezembro de 2026.</span></p>
+
+        <h2>Quem somos</h2>
+        <p>Este aviso explica como a Clínica Médica Santa Izabel trata os dados pessoais enviados por este site. Controladora: I N Massague Perez Clínica Médica, CNPJ 66.416.437/0001-19, Vila Neteolândia, Novo Repartimento (PA), e-mail <a class="link" href="mailto:clinicsantaizabel@gmail.com">clinicsantaizabel@gmail.com</a>. Encarregada pelo tratamento de dados: Dra. Isabel Nieves Massagué Pérez, pelo e-mail <a class="link" href="mailto:clinicsantaizabel@gmail.com">clinicsantaizabel@gmail.com</a>.</p>
+
+        <h2>Quais dados coletamos</h2>
+        <p>Na página de agendamento, pedimos apenas o necessário para marcar a consulta:</p>
+        <ul>
+          <li>consulta desejada, período e data de preferência;</li>
+          <li>nome completo e data de nascimento de quem será atendido.</li>
+        </ul>
+        <p>Esses dados não passam por nenhum servidor do site. Ao final, o site monta uma mensagem e abre o WhatsApp da clínica, e quem decide enviá-la é você. A partir daí, a conversa e o seu número de telefone ficam com a clínica no WhatsApp, serviço da Meta, que tem a sua própria política de privacidade.</p>
+        <p>Não pedimos CPF, sintomas, exames ou outras informações de saúde pelo site. A escolha da consulta, porém, pode revelar algo sobre a sua saúde e por isso é tratada com o cuidado exigido para dados sensíveis.</p>
+
+        <h2>Para que usamos</h2>
+        <p>Exclusivamente para entrar em contato sobre a sua solicitação e combinar o horário da consulta. Os dados do formulário não são usados para publicidade nem compartilhados com ferramentas de anúncio.</p>
+
+        <h2>Base legal, guarda e segurança</h2>
+        <p>Tratamos os dados do agendamento para atender ao seu pedido de consulta (art. 7º, V, da Lei Geral de Proteção de Dados, Lei nº 13.709/2018) e, no que puder revelar algo sobre a sua saúde, para a tutela da saúde, por profissional de saúde (art. 11, II, "f").</p>
+        <p>As mensagens ficam na conversa de WhatsApp da clínica só pelo tempo necessário para combinar e acompanhar o atendimento. O que for registrado no prontuário durante a consulta segue o prazo de guarda previsto em lei para prontuários médicos.</p>
+        <p>O site não guarda os dados do agendamento no seu navegador nem em servidor próprio. O acesso às conversas fica restrito à equipe da clínica.</p>
+
+        <h2>Seus direitos</h2>
+        <p>Você pode pedir acesso, correção, anonimização, portabilidade ou eliminação dos seus dados, além de informações sobre o compartilhamento, pelo e-mail <a class="link" href="mailto:clinicsantaizabel@gmail.com">clinicsantaizabel@gmail.com</a>.</p>
+
+        <h2>Cookies</h2>
+        <p>Este site não usa cookies de publicidade ou rastreamento. Se isso mudar, este aviso será atualizado antes, com a opção de recusa.</p>
+        <p>O mapa da seção de contato é do Google Maps e só carrega quando a seção se aproxima da tela. Ao carregar, o Google recebe dados técnicos da visita (como o endereço IP) e pode usar cookies próprios, conforme a política de privacidade do Google.</p>
+      </article>
+    </div>
+  </main>
+
+  <!-- @secao rodape -->
+  <!-- @secao passagem -->
+  <script type="module" src="/src/especialidade.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<dialog class="painel" id="painel-agendamento" aria-labelledby="painel-titulo" data-painel>
+  <div class="painel__caixa">
+    <div class="painel__cabeca">
+      <p class="rotulo">Agendamento</p>
+      <button class="painel__fechar" type="button" data-fecha-painel><svg class="ic" aria-hidden="true" focusable="false"><use href="#u-fechar"/></svg><span class="sr">Fechar</span></button>
+    </div>
+    <h2 class="painel__titulo" id="painel-titulo">Qual atendimento você procura?</h2>
+    <p class="painel__texto">Escolha a consulta e continue na página de solicitação. Leva menos de dois minutos.</p>
+    <form class="painel__form" action="agendamento.html" method="get" data-painel-form>
+      <label class="campo">
+        <span class="campo__rot">Consulta</span>
+        <span class="campo__select">
+          <select name="especialidade" required>
+            <option value="">Selecione</option>
+            <!-- @secao _opcoes-select -->
+          </select>
+        </span>
+      </label>
+      <button class="botao botao--cheio" type="submit"><span class="botao__txt">Continuar</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+    </form>
+    <a class="link painel__completo" href="agendamento.html" data-troca data-label="Agendamento">Abrir a página completa de agendamento</a>  </div>
+</dialog>

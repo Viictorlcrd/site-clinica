@@ -1,0 +1,38 @@
+/* Topo: preso no alto; passando do começo vira a barra branca com sombra discreta. Rolando para baixo ele recolhe,
+   para cima volta (e volta sempre que algo dentro dele recebe foco). */
+.topo { position: sticky; top: 0; z-index: 50; padding: 14px var(--margem) 0; transition: transform 0.55s var(--c-out); }
+.topo.is-recolhido:not(:focus-within):not(.is-menu) { transform: translateY(calc(-100% - 4px)); }
+.topo__barra {
+  display: flex; align-items: center; gap: 24px; width: min(100%, calc(var(--larg) + 40px)); margin-inline: auto; min-height: 72px; padding: 10px 10px 10px 20px;
+  border: 1px solid transparent; border-radius: 999px; background: transparent;
+  transition: background-color 0.45s var(--c-out), border-color 0.45s var(--c-out), box-shadow 0.45s var(--c-out);
+}
+.topo.is-barra .topo__barra { background: var(--branco); border-color: var(--linha); box-shadow: 0 20px 40px -30px rgb(0 52 61 / 0.45); }
+
+.topo__marca { display: flex; align-items: center; gap: 12px; color: var(--primaria); flex: none; }
+.topo__logo { width: 40px; height: 40px; }
+.topo__nome { display: grid; line-height: 1.1; }
+.topo__nome-a { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+.topo__nome-b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--profundo); }
+
+.topo__nav { display: flex; gap: 4px; margin-inline: auto; }
+.topo__link { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; white-space: nowrap; color: var(--tinta); transition: background-color var(--t-s) var(--c-out), color var(--t-s) var(--c-out); }
+.topo__link::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--primaria); translate: -50% 0; scale: 0; transition: scale 0.4s var(--c-out); }
+.topo__link.is-ativo { color: var(--primaria); }
+.topo__link.is-ativo::after { scale: 1; }
+@media (hover: hover) { html:not(.rolando) .topo__link:hover { background: var(--papel-2); } }
+
+.topo__acoes { display: flex; align-items: center; gap: 8px; flex: none; }
+.topo__menu { display: none; width: 48px; height: 48px; border-radius: 50%; background: var(--profundo); color: var(--branco); place-items: center; }
+.topo__menu-linhas { position: relative; width: 18px; height: 10px; }
+.topo__menu-linhas span { position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.45s var(--c-out), top 0.45s var(--c-out); }
+.topo__menu-linhas span:first-child { top: 0; }
+.topo__menu-linhas span:last-child { top: calc(100% - 1.5px); }
+.topo__menu[aria-expanded='true'] .topo__menu-linhas span:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
+.topo__menu[aria-expanded='true'] .topo__menu-linhas span:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+
+/* menu do celular */
+.menu { position: fixed; inset: 0; z-index: -1; display: flex; flex-direction: column; padding: 120px var(--margem) calc(32px + env(safe-area-inset-bottom)); background: var(--papel); overflow-y: auto; }
+.menu__lista { display: grid; border-top: 1px solid var(--linha); }
+.menu__lista a { display: flex; align-items: center; min-height: 64px; border-bottom: 1px solid var(--linha); font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: var(--profundo); }
+.menu__cta { margin-top: 32px; align-self: stretch; }

@@ -1,0 +1,34 @@
+/* Página de especialidade (gerada): hero com o ícone num arco, texto informativo e o painel "Na clínica". */
+.esp-hero { padding: clamp(32px, 4vw, 64px) 0 clamp(56px, 7vw, 96px); }
+.esp-hero__grade { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px 80px; align-items: center; }
+.esp-hero__titulo { font-size: clamp(40px, 6vw, 88px); font-weight: 600; line-height: 1.02; letter-spacing: -0.048em; color: var(--profundo); }
+.esp-hero__resumo { max-width: 40ch; margin: 24px 0 36px; font-size: clamp(18px, 1.5vw, 22px); color: var(--muted); }
+
+.esp-hero__arte { position: relative; height: clamp(320px, 38vw, 520px); }
+.arte__arco { position: absolute; inset: 0 0 0 12%; border-radius: 999px 999px var(--raio) var(--raio); background: linear-gradient(165deg, var(--primaria), var(--profundo) 75%); overflow: hidden; }
+.arte__bolha { position: absolute; border-radius: 50%; }
+.arte__bolha--a { left: 0; top: 10%; width: 32%; aspect-ratio: 1; background: var(--lavanda); }
+.arte__bolha--b { right: -4%; bottom: 8%; width: 22%; aspect-ratio: 1; background: var(--suave); }
+/* com imagem própria (já em arco, com as bolhas e fundo transparente), ela ocupa o lugar do desenho */
+.esp-hero__arte--img { height: auto; margin: 0; }
+.esp-hero__arte--img img { display: block; width: 108%; max-width: none; height: auto; margin: -4% -4% -4% 0; filter: drop-shadow(0 40px 60px rgb(0 52 61 / 0.18)); }
+.esp-hero__ic { position: absolute; left: 56%; top: 50%; width: 46%; height: 46%; translate: -50% -50%; color: var(--suave); stroke-width: 0.9; }
+
+/* foto da consulta: faixa larga sob o topo; a imagem passa um pouco da moldura para a profundidade não mostrar borda */
+.esp-foto { margin-top: clamp(48px, 6vw, 88px); }
+.esp-foto__quadro { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--raio); background: var(--papel-2); box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--profundo) 45%, transparent); }
+.esp-foto__quadro img { position: absolute; inset: -3% 0; width: 100%; height: 106%; object-fit: cover; object-position: 50% 0; }
+.esp-corpo { padding-top: 0; }.esp-corpo__grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px 96px; align-items: start; }
+.esp-corpo__texto { display: grid; gap: 20px; }
+.esp-corpo__texto .titulo { margin-bottom: 8px; }
+.esp-corpo__texto > p:not(.nota) { max-width: 62ch; color: var(--tinta); }
+.esp-corpo__lado { position: sticky; top: 110px; }
+.painel-info { display: grid; gap: 22px; padding: 32px; border-radius: var(--raio); background: var(--branco); border: 1px solid var(--linha); box-shadow: var(--sombra); }
+.painel-info__titulo { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--profundo); }
+.painel-info .botao { justify-content: space-between; margin-top: 6px; }
+.lista-prof { display: grid; gap: 10px; }
+.lista-prof li { display: grid; font-size: 15px; }
+.lista-prof span { color: var(--muted); }
+
+.outras { background: var(--branco); }
+.outras .titulo { margin-bottom: 40px; }

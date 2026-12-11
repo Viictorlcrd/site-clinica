@@ -1,0 +1,15 @@
+﻿/* Folha das páginas de especialidade. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import './tokens.css';
+@import './base.css';
+@import './comum.css';
+@import './abertura.css';
+@import './topo.css';
+@import './especialidades.css';
+@import './especialidade.css';
+@import './sobre.css';
+@import './contato.css';
+@import './rodape.css';
+@import './celular.css';

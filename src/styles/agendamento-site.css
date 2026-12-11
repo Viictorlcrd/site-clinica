@@ -1,0 +1,12 @@
+﻿/* Folha do agendamento e do aviso de privacidade. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import './tokens.css';
+@import './base.css';
+@import './comum.css';
+@import './abertura.css';
+@import './topo.css';
+@import './agendamento.css';
+@import './rodape.css';
+@import './celular.css';

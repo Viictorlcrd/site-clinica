@@ -1,0 +1,35 @@
+<header class="topo" data-topo>
+  <div class="topo__barra">
+    <a class="topo__marca" href="index.html" data-troca data-label="Santa Izabel" aria-label="Clínica Médica Santa Izabel, página inicial">
+      <!-- @svg logo topo__logo -->
+      <span class="topo__nome"><span class="topo__nome-a">Clínica Médica</span><span class="topo__nome-b">Santa Izabel</span></span>
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a class="topo__link" href="#especialidades">Consultas</a>
+      <a class="topo__link" href="#clinica">A clínica</a>
+      <a class="topo__link" href="#medica">Quem sou eu</a>
+      <a class="topo__link" href="#atendimento">Como agendar</a>
+      <a class="topo__link" href="#duvidas">Dúvidas</a>
+      <a class="topo__link" href="#contato">Contato</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="botao botao--p" href="agendamento.html" data-troca data-label="Agendamento" data-abre-painel><span class="botao__txt">Agendar consulta</span></a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-celular" data-menu>
+        <span class="topo__menu-linhas" aria-hidden="true"><span></span><span></span></span>
+        <span class="sr">Abrir menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="menu-celular" data-menu-painel hidden>
+    <nav aria-label="Menu">
+      <ul class="menu__lista" role="list">
+        <li><a href="#especialidades">Consultas</a></li>
+        <li><a href="#clinica">A clínica</a></li>
+        <li><a href="#medica">Quem sou eu</a></li>
+        <li><a href="#atendimento">Como agendar</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="botao botao--cheio menu__cta" href="agendamento.html" data-troca data-label="Agendamento"><span class="botao__txt">Agendar consulta</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>  </div>
+</header>

@@ -1,0 +1,32 @@
+/* Especialidades: lista editorial numerada. No hover (mouse), o petróleo sobe de baixo com borda curva e o texto vira
+   claro; a seta gira. No toque é uma lista limpa de links grandes. */
+.esp-lista { border-top: 1px solid var(--linha); }
+.esp-linha { border-bottom: 1px solid var(--linha); }
+.esp-linha__link {
+  position: relative; display: grid; grid-template-columns: 56px 64px minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  min-height: 128px; padding: 20px 24px 20px 16px; isolation: isolate; overflow: hidden; border-radius: 4px;
+  transition: color 0.5s var(--c-out), border-radius 0.6s var(--c-out);
+}
+.esp-linha__link::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--profundo);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0; transform: translateY(102%);
+  transition: transform 0.7s var(--c-out), border-radius 0.7s var(--c-out);
+}
+.esp-linha__num { font-size: 14px; font-weight: 500; color: var(--primaria); font-variant-numeric: tabular-nums; transition: color 0.5s var(--c-out); }
+.esp-linha__ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--branco); color: var(--primaria); border: 1px solid var(--linha); transition: background-color 0.5s var(--c-out), color 0.5s var(--c-out), border-color 0.5s var(--c-out), scale 0.6s var(--c-out); }
+.esp-linha__ic .ic { width: 28px; height: 28px; }
+.esp-linha__texto { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 40px; align-items: center; }
+.esp-linha__nome { font-size: clamp(22px, 2.3vw, 34px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; color: var(--profundo); transition: color 0.5s var(--c-out), translate 0.6s var(--c-out); }
+.esp-linha__resumo { font-size: 16px; color: var(--muted); transition: color 0.5s var(--c-out); }.esp-linha__seta { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--linha-forte); color: var(--primaria); transition: background-color 0.5s var(--c-out), color 0.5s var(--c-out), border-color 0.5s var(--c-out); }
+.esp-linha__seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.5s var(--c-out); }
+
+@media (hover: hover) {
+  html:not(.rolando) .esp-linha__link:hover::before, .esp-linha__link:focus-visible::before { transform: none; border-radius: 0; }
+  html:not(.rolando) .esp-linha__link:hover :is(.esp-linha__nome), .esp-linha__link:focus-visible .esp-linha__nome { color: var(--branco); translate: 8px 0; }
+  html:not(.rolando) .esp-linha__link:hover :is(.esp-linha__resumo), .esp-linha__link:focus-visible .esp-linha__resumo { color: var(--claro-2); }
+  html:not(.rolando) .esp-linha__link:hover .esp-linha__num,.esp-linha__link:focus-visible .esp-linha__num { color: var(--suave); }
+  html:not(.rolando) .esp-linha__link:hover .esp-linha__ic, .esp-linha__link:focus-visible .esp-linha__ic { background: var(--suave); color: var(--profundo); border-color: transparent; scale: 1.06; }
+  html:not(.rolando) .esp-linha__link:hover .esp-linha__seta, .esp-linha__link:focus-visible .esp-linha__seta { background: var(--branco); color: var(--profundo); border-color: transparent; }
+  html:not(.rolando) .esp-linha__link:hover .esp-linha__seta svg, .esp-linha__link:focus-visible .esp-linha__seta svg { rotate: 45deg; }
+}
+.esp-linha__link:focus-visible { outline-offset: -2px; }

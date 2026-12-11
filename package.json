@@ -1,0 +1,21 @@
+{
+  "name": "clinica-santa-izabel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/paginas.mjs",
+    "dev": "vite --port 5300",
+    "prebuild": "node scripts/paginas.mjs",
+    "build": "vite build",
+    "preview": "vite preview --port 5301"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.1.0",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

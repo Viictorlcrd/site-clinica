@@ -1,0 +1,13 @@
+/* Como agendar: quatro passos ligados por um fio que se desenha ao entrar (escala horizontal, por tempo). */
+.atendimento { background: var(--papel); }
+.passos { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.passos::before { content: ''; position: absolute; left: 28px; right: 28px; top: 28px; height: 1px; background: var(--linha-forte); transform-origin: left; }
+html.js:not(.reduzido) .passos:not(.is-dentro)::before { transform: scaleX(0); }
+.passos.is-dentro::before { transform: scaleX(1); transition: transform 1.6s var(--c-io); }
+.passo { position: relative; padding-right: 12px; }
+.passo__num { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 28px; border-radius: 50%; background: var(--branco); border: 1px solid var(--linha-forte); font-size: 18px; font-weight: 600; color: var(--primaria); }
+.passo:last-child .passo__num { background: var(--primaria); border-color: var(--primaria); color: var(--branco); }
+.passo__titulo { margin-bottom: 10px; font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; color: var(--profundo); }
+.passo p { font-size: 16px; color: var(--muted); max-width: 30ch; }
+
+.atendimento__pe { display: flex; margin-top: clamp(48px, 6vw, 80px); }

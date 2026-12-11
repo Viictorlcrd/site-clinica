@@ -1,0 +1,19 @@
+/* Folha da home, ligada no <head> (segura a primeira pintura até chegar). Fontes locais pelo Fontsource. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import './tokens.css';
+@import './base.css';
+@import './comum.css';
+@import './abertura.css';
+@import './topo.css';
+@import './hero.css';
+@import './especialidades.css';
+@import './sobre.css';
+@import './medica.css';
+@import './atendimento.css';
+@import './faq.css';
+@import './contato.css';
+@import './rodape.css';
+@import './painel.css';
+@import './celular.css';

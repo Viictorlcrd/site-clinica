@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solicitar consulta · Clínica Médica Santa Izabel</title>
+  <meta name="description" content="Solicite sua consulta na Clínica Médica Santa Izabel: escolha a consulta, indique sua preferência e envie pelo WhatsApp da clínica.">
+  <meta name="theme-color" content="#f4f5f7">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { if (sessionStorage.getItem('csi-passagem')) { d.classList.add('chegando'); sessionStorage.removeItem('csi-passagem'); } } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__csiViva) d.classList.remove('js', 'chegando'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #f4f5f7; color: #17343a; }
+    html.chegando { background: #00343d; }
+    body { margin: 0; }
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/agendamento-site.css">
+</head>
+<body class="pag-agendamento">
+  <a class="pular" href="#form-agendamento">Pular para o formulário</a>
+  <!-- @secao icones -->
+  <!-- @secao _aviso-demo -->
+  <!-- @secao topo-agendamento -->
+
+  <main class="ag" id="conteudo">
+    <div class="wrap ag__grade">
+      <aside class="ag__lado">
+        <p class="rotulo" data-entra>Agendamento</p>
+        <h1 class="ag__titulo" data-revela>Solicitar<br>consulta</h1>
+        <p class="ag__intro" data-entra>Leva menos de dois minutos. No fim, o WhatsApp da clínica abre com a sua solicitação pronta para enviar.</p>
+        <ol class="ag__depois" role="list" data-entra>
+          <li><span>1</span>Você envia a mensagem pelo WhatsApp.</li>
+          <li><span>2</span>A equipe verifica a agenda e responde por lá.</li>
+          <li><span>3</span>A consulta está marcada quando o horário for confirmado.</li>
+        </ol>      </aside>
+
+      <div class="ag__palco">
+        <noscript><p class="ag__noscript">Para usar o formulário, ative o JavaScript do navegador ou entre em contato diretamente com a clínica.</p></noscript>
+
+        <ol class="ag__progresso" role="list" aria-label="Etapas" data-progresso>
+          <li class="is-atual" aria-current="step"><span>1</span><em>Consulta</em></li>
+          <li><span>2</span><em>Preferência</em></li>
+          <li><span>3</span><em>Seus dados</em></li>
+          <li><span>4</span><em>Revisão</em></li>
+        </ol>
+
+        <form class="ag__form formulario" id="form-agendamento" method="post" novalidate data-form>
+          <!-- armadilha para robôs: pessoas não veem nem preenchem -->
+          <div class="ag__mel" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+
+          <fieldset class="etapa" data-etapa="1">
+            <legend class="etapa__titulo" tabindex="-1">Qual consulta você procura?</legend>
+            <p class="etapa__ajuda" id="ajuda-esp">Não sabe qual escolher? A consulta com o clínico geral é um bom ponto de partida.</p>
+            <div class="escolhas" role="radiogroup" aria-describedby="ajuda-esp erro-especialidade" aria-required="true">
+              <!-- @secao _opcoes-especialidades -->
+            </div>
+            <p class="campo__erro" id="erro-especialidade" role="alert"></p>
+          </fieldset>
+
+          <fieldset class="etapa" data-etapa="2" hidden>
+            <legend class="etapa__titulo" tabindex="-1">Qual a sua preferência?</legend>
+            <p class="etapa__ajuda">Os horários disponíveis são confirmados pela equipe. Indique o que funciona melhor para você.</p>
+            <div class="campo">
+              <span class="campo__rot" id="rot-periodo">Período</span>
+              <div class="pilulas" role="radiogroup" aria-labelledby="rot-periodo" aria-describedby="erro-periodo" aria-required="true">
+                <label class="opcao"><input type="radio" name="periodo" value="manha"><span>Manhã</span></label>
+                <label class="opcao"><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+                <label class="opcao"><input type="radio" name="periodo" value="indiferente"><span>Sem preferência</span></label>
+              </div>
+              <p class="campo__erro" id="erro-periodo" role="alert"></p>
+            </div>
+            <label class="campo">
+              <span class="campo__rot">A partir de qual data? <small>(opcional)</small></span>
+              <input type="date" name="aPartirDe" aria-describedby="erro-data">
+              <p class="campo__erro" id="erro-data" role="alert"></p>
+            </label>
+          </fieldset>
+
+          <fieldset class="etapa" data-etapa="3" hidden>
+            <legend class="etapa__titulo" tabindex="-1">Quem vai se consultar?</legend>
+            <p class="etapa__ajuda">Os dados de quem será atendido. A conversa continua pelo WhatsApp, então não pedimos telefone, CPF, sintomas ou exames.</p>
+            <div class="campos">
+              <label class="campo campo--largo">
+                <span class="campo__rot">Nome completo</span>
+                <input type="text" name="nome" autocomplete="name" autocapitalize="words" maxlength="120" required aria-describedby="erro-nome">
+                <p class="campo__erro" id="erro-nome" role="alert"></p>
+              </label>
+              <label class="campo">
+                <span class="campo__rot">Data de nascimento</span>
+                <input type="text" name="nascimento" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" required aria-describedby="erro-nascimento">
+                <p class="campo__erro" id="erro-nascimento" role="alert"></p>
+              </label>
+              <label class="aceite campo--largo">
+                <input type="checkbox" name="ciencia" required aria-describedby="erro-ciencia">
+                <span>Li o <a class="link" href="privacidade.html" target="_blank" rel="noopener">aviso de privacidade</a> e entendo que estes dados vão para a clínica pelo WhatsApp, apenas para combinar a consulta.</span>
+              </label>
+              <p class="campo__erro campo--largo" id="erro-ciencia" role="alert"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="etapa" data-etapa="4" hidden>
+            <legend class="etapa__titulo" tabindex="-1">Confira antes de enviar</legend>
+            <dl class="revisao" data-revisao></dl>
+            <div class="mensagem">
+              <p class="mensagem__rot"><svg class="ic" aria-hidden="true" focusable="false"><use href="#u-whats"/></svg>Mensagem que vai para o WhatsApp da clínica</p>
+              <p class="mensagem__balao" data-mensagem></p>
+            </div>
+            <p class="nota nota--info"><svg class="ic nota__ic" aria-hidden="true" focusable="false"><use href="#u-info"/></svg><span>O WhatsApp abre com a mensagem pronta: é só tocar em enviar. A consulta só está marcada depois que a equipe <strong>confirmar o horário</strong> por lá.</span></p>
+          </fieldset>
+
+          <div class="ag__acoes">
+            <button class="botao botao--linha" type="button" data-voltar hidden><span class="botao__txt">Voltar</span></button>
+            <button class="botao" type="submit" data-avancar><span class="botao__txt" data-avancar-txt>Continuar</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></button>
+          </div>
+          <p class="sr" aria-live="polite" data-anuncio></p>
+        </form>
+
+        <div class="ag__resultado" data-resultado hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- @secao passagem -->
+  <script type="module" src="/src/agendamento.js"></script>
+</body>
+</html>

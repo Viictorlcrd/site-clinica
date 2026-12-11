@@ -1,0 +1,75 @@
+<section class="secao medica" id="medica" aria-labelledby="medica-titulo">
+  <div class="wrap medica__grade">
+    <!-- o retrato sai de um disco igual ao selo do hero: anel em degradê, ponto lavanda em órbita e as ondas da marca na base -->
+    <figure class="medica__foto" data-entra>
+      <div class="medica__arte">
+        <span class="medica__disco" aria-hidden="true"></span>
+        <!-- atrás da foto: o anel e o ponto em órbita (a cabeça passa por cima do anel) -->
+        <svg class="medica__anel" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="medica-anel-g" gradientUnits="userSpaceOnUse" x1="8" y1="20" x2="92" y2="80"><stop offset="0" class="hero__anel-c1"/><stop offset="1" class="hero__anel-c2"/></linearGradient>
+            <linearGradient id="medica-onda-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="hero__onda-a1"/><stop offset="1" class="hero__onda-a2"/></linearGradient>
+            <linearGradient id="medica-onda-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="hero__onda-b1"/><stop offset="1" class="hero__onda-b2"/></linearGradient>
+            <clipPath id="medica-clip"><circle cx="50" cy="50" r="46.6"/></clipPath>
+          </defs>
+          <circle class="medica__aro" cx="50" cy="50" r="48.2"/>
+          <g class="medica__orbita"><circle class="hero__satelite" cx="50" cy="1.8" r="1.15"/></g>
+        </svg>
+        <div class="medica__recorte">
+          <img src="img/dra-isabel.webp" width="1086" height="1448" loading="lazy" decoding="async"
+            alt="Dra. Isabel Nieves Massagué Pérez sorrindo, de cabelos longos e escuros, com jaleco branco e o estetoscópio apoiado nos ombros.">
+        </div>
+        <!-- na frente da foto: as ondas da marca na base do disco -->
+        <svg class="medica__anel" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g clip-path="url(#medica-clip)">
+            <path class="medica__onda medica__onda--a" d="M-100 87C-82 81.5 -68 81.5 -50 87C-32 92.5 -18 92.5 0 87C18 81.5 32 81.5 50 87C68 92.5 82 92.5 100 87C118 81.5 132 81.5 150 87C168 92.5 182 92.5 200 87V112H-100Z"/>
+            <path class="medica__onda medica__onda--b" d="M-100 92C-82 87.5 -68 87.5 -50 92C-32 96.5 -18 96.5 0 92C18 87.5 32 87.5 50 92C68 96.5 82 96.5 100 92C118 87.5 132 87.5 150 92C168 96.5 182 96.5 200 92V112H-100Z"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="medica__selo">
+        <span class="medica__selo-ic"><svg class="ic" focusable="false" aria-hidden="true"><use href="#e-clinica"/></svg></span>
+        <span><strong>Dra. Isabel</strong><small>CRM-PA 22168</small></span>
+      </figcaption>
+    </figure>
+
+    <div class="medica__texto">
+      <p class="rotulo"><span>03</span> Quem sou eu</p>
+      <h2 class="titulo" id="medica-titulo" data-revela>Isabel Nieves<br>Massagué Pérez</h2>
+      <p class="medica__lema" data-entra>Uma trajetória dedicada à saúde, ao cuidado e à qualidade de vida.</p>
+
+      <div class="medica__bio">
+        <p data-entra>Sou médica formada em Cuba, com especialização em Atenção à Saúde da Família desde 2006. Minha trajetória profissional é marcada pelo compromisso com o cuidado humanizado e pela atenção integral à saúde de cada pessoa.</p>
+        <p data-entra>Iniciei minha carreira em Cuba e, em 2016, cheguei ao Brasil por meio do Programa Mais Médicos, atuando na cidade de Imperatriz, no Maranhão, até 2018. Durante esse período, ampliei meus conhecimentos com especialização em Atenção Básica à Saúde e Saúde da Família.</p>
+        <p data-entra>Desde 2020, atuo no Brasil como terapeuta ortomolecular, holística e naturopata, com uma abordagem integrativa voltada à promoção da saúde, à prevenção de doenças e ao bem-estar.</p>
+      </div>
+
+      <blockquote class="medica__citacao" data-entra>
+        <p>Acredito que cuidar da saúde vai muito além de tratar sintomas. É compreender cada pessoa em sua individualidade, respeitando sua história, suas necessidades e seu estilo de vida.</p>
+      </blockquote>
+
+      <p class="medica__proposito" data-entra>Meu propósito é contribuir para uma vida mais saudável, equilibrada e plena, promovendo qualidade de vida e envelhecimento saudável por meio de um atendimento acolhedor e individualizado.</p>
+
+      <div class="medica__acoes" data-entra>
+        <a class="botao" href="agendamento.html" data-troca data-label="Agendamento" data-abre-painel><span class="botao__txt">Agendar consulta</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ol class="medica__marcos" role="list" aria-label="Trajetória">
+      <li class="marco" data-entra>
+        <span class="marco__ano">2006</span>
+        <p>Especialização em Atenção à Saúde da Família, em Cuba.</p>
+      </li>
+      <li class="marco" data-entra>
+        <span class="marco__ano">2016–2018</span>
+        <p>Programa Mais Médicos em Imperatriz (MA) e especialização em Atenção Básica à Saúde e Saúde da Família.</p>
+      </li>
+      <li class="marco" data-entra>
+        <span class="marco__ano">Desde 2020</span>
+        <p>Terapeuta ortomolecular, holística e naturopata, com abordagem integrativa.</p>
+      </li>
+    </ol>
+  </div>
+</section>

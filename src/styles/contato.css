@@ -1,0 +1,37 @@
+/* Contato: bloco profundo que sobe por cima da seção anterior e continua no rodapé. */
+.contato { background: var(--profundo); color: var(--claro-2); padding-block: clamp(80px, 10vw, 150px) clamp(56px, 7vw, 96px); }
+.contato__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px 96px; }
+.contato__intro { max-width: 40ch; margin: 24px 0 32px; }
+.contato__lista { display: grid; border-top: 1px solid var(--linha-clara); }
+.contato__item { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--linha-clara); }
+.contato__ic { color: var(--suave); margin-top: 2px; }
+.contato__rot { margin-bottom: 2px; font-size: 14px; font-weight: 500; color: var(--suave); }
+.contato__valor { font-size: 18px; color: var(--branco); }
+.contato__valor a { color: var(--branco); text-decoration: underline; text-decoration-color: var(--linha-clara); text-underline-offset: 4px; transition: text-decoration-color var(--t-s) var(--c-out); }
+@media (hover: hover) { .contato__valor a:hover { text-decoration-color: var(--suave); } }
+.contato__valor .link { color: var(--suave); text-decoration: none; margin-left: 8px; font-size: 15px; }
+.horarios { display: grid; gap: 4px; }
+.horarios div { display: flex; gap: 16px; justify-content: space-between; max-width: 340px; }
+.horarios dt { color: var(--claro-2); }
+
+/* mapa: o endereço e "Como chegar" à esquerda, o mapa num quadrado à direita (no celular, o mapa vem embaixo) */
+.contato__mapa { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 40vw, 540px); gap: 32px clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--linha-clara); scroll-margin-top: 110px; }
+.mapa__quadro { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: var(--raio); background: color-mix(in srgb, var(--branco) 6%, var(--profundo)); border: 1px solid var(--linha-clara); }
+.mapa__quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.85); pointer-events: none; transition: scale var(--t-m, 0.6s) var(--c-out); }
+/* camada clicável por cima do mapa: leva ao Google Maps; o selo sobe no hover e fica sempre visível no toque */
+.mapa__toque { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding: 18px; border-radius: inherit; cursor: pointer; }
+.mapa__toque:focus-visible { outline: 3px solid var(--suave); outline-offset: -3px; }
+.mapa__selo { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--profundo); color: var(--branco); font-size: 15px; font-weight: 500; box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.6); transition: translate var(--t-s) var(--c-out), opacity var(--t-s) var(--c-out); }
+.mapa__selo-ic { width: 20px; height: 20px; color: var(--suave); }
+.mapa__selo svg:last-child { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .mapa__selo { opacity: 0; translate: 0 10px; }
+  .mapa__toque:hover .mapa__selo, .mapa__toque:focus-visible .mapa__selo { opacity: 1; translate: 0 0; }
+  .mapa__quadro:hover iframe { scale: 1.03; }
+}
+.mapa__cartao { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-content: center; color: var(--claro-2); }
+.mapa__ic { width: 32px; height: 32px; margin-top: 2px; color: var(--suave); }
+.mapa__nome { font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--branco); }
+.mapa__end { margin-top: 6px; font-size: 17px; }
+.mapa__acoes { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+.mapa__abrir { color: var(--suave); font-size: 15px; }

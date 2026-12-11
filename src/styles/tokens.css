@@ -1,0 +1,51 @@
+/* Cores, tipos, unidades e curvas. Todo o site lê daqui: nunca cores soltas nas folhas de seção. */
+:root {
+  /* referência visual da marca */
+  --primaria: #005b66;   /* petróleo: botões, links, títulos de destaque */
+  --secundaria: #4fa3ad; /* decorativa: não usar como texto sobre claro (contraste baixo) */
+  --suave: #a7dde2;      /* superfície decorativa; texto só sobre --profundo */
+  --lavanda: #d8c5f2;    /* acento raro, superfícies */
+  --marca-lavanda: #b095e1; /* o "i" do símbolo (tirado do logo oficial); só no símbolo */
+  --papel: #f4f5f7;      /* branco gelo */
+  /* complementos */
+  --profundo: #00343d;
+  --branco: #ffffff;
+  --tinta: #17343a;
+  --muted: #52666b;
+  --sinal: #005b66;
+  --erro: #b42318;
+  --papel-2: #eaeef0;
+  --linha: rgb(23 52 58 / 0.12);
+  --linha-forte: rgb(23 52 58 / 0.22);
+  --linha-clara: rgb(255 255 255 / 0.16);
+  --claro-2: rgb(255 255 255 / 0.72); /* texto secundário sobre --profundo (AA) */
+  --sombra: 0 1px 0 rgb(0 52 61 / 0.04), 0 18px 40px -24px rgb(0 52 61 / 0.35);
+
+  --f-titulo: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-corpo: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* tamanhos: títulos de seção 40–64 px no computador, 28–40 px no celular */
+  --t-h1: clamp(42px, 6.6vw, 100px);
+  --t-h2: clamp(28px, 4.1vw, 60px);
+  --t-h3: clamp(20px, 1.8vw, 26px);
+  --t-corpo: clamp(16px, 1.15vw, 18px);
+  --t-rotulo: 14px;
+
+  /* unidade de cena (hero): acompanha a tela, sem passar do quadro de 1440 × 900 */
+  --u: min(100vw / 1440, 100svh / 900);
+  /* unidade das seções: 1 px de verdade a partir de 1280, encolhe abaixo */
+  --su: min(1px, 100vw / 1280);
+  --margem: clamp(20px, 4vw, 64px);
+  --larg: 1280px;
+  --raio: 28px;
+  --cobre: 48px; /* quanto um bloco escuro sobe por cima do anterior (decorativo) */
+
+  --c-out: cubic-bezier(0.22, 1, 0.36, 1);  /* easeOutQuint: tudo que entra */
+  --c-io: cubic-bezier(0.65, 0, 0.35, 1);   /* easeInOutCubic: trocas */
+  --c-in: cubic-bezier(0.32, 0, 0.67, 0);   /* easeInCubic: saídas */
+  --t-s: 0.3s;
+  --t-m: 0.65s;
+}
+@media (max-width: 899px) {
+  :root { --su: min(1px, 100vw / 390); --u: min(100vw / 390, 100svh / 760); --raio: 22px; --cobre: 28px; }
+}

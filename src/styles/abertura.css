@@ -1,0 +1,16 @@
+/* Abertura (uma vez por visita, ~1,5 s): o símbolo se desenha, o nome aparece e a cortina sobe com borda curva.
+   Só existe com .abrindo; ?pronto, movimento reduzido ou JS fora a pulam. */
+.abertura { display: none; }
+html.abrindo .abertura { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: var(--papel); }
+.abertura__miolo { display: grid; justify-items: center; gap: 18px; color: var(--primaria); }
+.abertura__logo { width: 84px; height: 84px; }
+.abertura__nome { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--profundo); }
+.abertura__nome span { font-weight: 400; color: var(--muted); }
+html.abrindo body { overflow: hidden; }
+
+/* passagem entre páginas: o petróleo nasce de onde a pessoa clicou e cobre a tela */
+.passagem { position: fixed; inset: 0; z-index: 160; display: none; place-items: center; align-content: center; gap: 16px; background: var(--profundo); color: var(--suave); clip-path: circle(0 at 50% 50%); }
+.passagem.is-on, html.chegando .passagem { display: grid; }
+html.chegando .passagem { clip-path: none; }
+.passagem__logo { width: 64px; height: 64px; }
+.passagem__txt { font-size: 15px; font-weight: 500; color: var(--branco); }

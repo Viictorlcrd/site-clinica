@@ -1,0 +1,19 @@
+/* Dúvidas: <details> nativo (funciona sem JS); com JS a resposta abre e fecha com altura animada (motion/faq.js). */
+.faq { background: var(--branco); }
+.faq__grade { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 96px; align-items: start; }
+.faq__lado { position: sticky; top: 120px; }
+.faq__lado .secao__intro { margin-top: 24px; }
+.faq__lista { border-top: 1px solid var(--linha); }
+.faq__item { border-bottom: 1px solid var(--linha); }
+.faq__pergunta { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; padding: 20px 0; cursor: pointer; list-style: none; font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; color: var(--profundo); }
+.faq__pergunta::-webkit-details-marker { display: none; }
+.faq__pergunta:focus-visible { outline-offset: 4px; }
+.faq__mais { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha-forte); transition: background-color 0.45s var(--c-out), border-color 0.45s var(--c-out), rotate 0.55s var(--c-out); }
+.faq__mais::before, .faq__mais::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -0.75px 0 0 -7px; background: var(--primaria); transition: rotate 0.55s var(--c-out), background-color 0.45s var(--c-out); }
+.faq__mais::after { rotate: 90deg; }
+.faq__item[open] .faq__mais { background: var(--primaria); border-color: var(--primaria); rotate: 180deg; }
+.faq__item[open] .faq__mais::before, .faq__item[open] .faq__mais::after { background: var(--branco); }
+.faq__item[open] .faq__mais::after { rotate: 0deg; }
+@media (hover: hover) { html:not(.rolando) .faq__pergunta:hover .faq__mais { border-color: var(--primaria); } }
+.faq__resposta { overflow: hidden; }
+.faq__resposta p { max-width: 60ch; padding: 0 64px 28px 0; color: var(--muted); }

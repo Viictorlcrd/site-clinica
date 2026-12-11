@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# gerados por scripts/paginas.mjs (predev/prebuild)
+especialidade/
+src/sections/_*.html
+public/robots.txt
+public/sitemap.xml
+.claude/settings.local.json

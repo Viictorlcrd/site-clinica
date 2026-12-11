@@ -1,0 +1,70 @@
+/* Hero: o slogan em três tempos à esquerda ("Cuidar / é o que / nos move●") e, à direita, o selo do logo oficial vivo
+   (anel em degradê, o símbolo que se escreve, as ondas da marca). Um fio sai do ponto final do slogan, bate como um pulso
+   e entra no "i" do símbolo. Escala de cena: --u. Movimento: motion/hero.js. */
+.hero { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 86px); padding: clamp(24px, 3vw, 48px) var(--margem) 0; isolation: isolate; }
+.hero__grade { flex: 1; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: clamp(32px, 4vw, 72px); align-items: center; width: min(100%, var(--larg)); margin-inline: auto; }
+.hero__texto { position: relative; z-index: 3; }
+
+/* rótulo: um risco que se desenha antes do texto */
+.hero__rotulo { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(16px, calc(28 * var(--u)), 36px); font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: var(--primaria); }
+.hero__risco { width: 44px; height: 1.5px; border-radius: 2px; background: currentColor; transform-origin: left center; }
+
+/* título em três tempos: o meio menor e mais leve, recuado, como uma respiração entre as duas palavras fortes */
+.hero__titulo { font-size: clamp(54px, calc(120 * var(--u)), 128px); font-weight: 600; line-height: 0.98; letter-spacing: -0.055em; color: var(--profundo); }
+.hero__titulo .revela__linha { position: relative; }
+/* a linha do meio tem o próprio tamanho (a altura da linha acompanha), recuada sob o "u" de Cuidar */
+.hero__titulo .revela__linha:nth-child(2) { font-size: 0.46em; line-height: 1.25; }
+.hero__t2 { display: inline-block; margin-left: 3.15em; font-weight: 400; letter-spacing: -0.03em; color: var(--primaria); }
+.hero__t3 { white-space: nowrap; }
+/* o ponto final é o pingo do "i" do símbolo: lavanda, redondo, e é ele que bate */
+.hero__pt { position: relative; display: inline-block; width: 0.2em; margin-left: 0.04em; color: transparent; }
+.hero__pt::before { content: ''; position: absolute; left: 0; bottom: 0.13em; width: 0.17em; aspect-ratio: 1; border-radius: 50%; background: var(--marca-lavanda); scale: var(--bate, 1); }
+.hero__pt::after { content: ''; position: absolute; left: 0; bottom: 0.13em; width: 0.17em; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--marca-lavanda); opacity: var(--onda-o, 0); scale: var(--onda-s, 1); }
+
+.hero__lead { max-width: 42ch; margin: clamp(18px, calc(28 * var(--u)), 32px) 0 clamp(22px, calc(32 * var(--u)), 40px); font-size: clamp(17px, 1.3vw, 20px); color: var(--muted); }
+
+/* o fio entre o slogan e o selo (camada acima do selo, abaixo do texto) */
+.hero__fio { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
+.hero__fio-linha { stroke: url(#hero-fio-g); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hero__fio-pulso { stroke: var(--primaria); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.hero__fio-c1 { stop-color: var(--secundaria); stop-opacity: 0.35; }
+.hero__fio-c2 { stop-color: var(--secundaria); }
+.hero__fio-c3 { stop-color: var(--marca-lavanda); }
+
+/* o selo */
+.hero__arte { position: relative; display: grid; place-items: center; height: min(calc(700 * var(--u)), 74svh); min-height: 440px; }
+.hero__selo { position: relative; z-index: 1; width: min(calc(600 * var(--u)), 100%, 70svh); min-width: 300px; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, var(--branco) 52%, color-mix(in srgb, var(--lavanda) 22%, var(--papel)) 100%);
+  box-shadow: 0 50px 90px -60px rgb(0 52 61 / 0.55), 0 0 0 1px rgb(23 52 58 / 0.04); }
+.hero__selo-svg { width: 100%; height: 100%; overflow: visible; }
+.hero__anel { fill: none; stroke: url(#hero-anel-g); stroke-width: 1; }
+.hero__anel-c1 { stop-color: var(--secundaria); }
+.hero__anel-c2 { stop-color: var(--marca-lavanda); }
+.hero__satelite { fill: var(--marca-lavanda); }
+.hero__onda { opacity: 0.9; }
+.hero__onda--a { fill: url(#hero-onda-a); }
+.hero__onda--b { fill: url(#hero-onda-b); opacity: 0.85; }
+.hero__onda-a1 { stop-color: var(--secundaria); }
+.hero__onda-a2 { stop-color: var(--suave); }
+.hero__onda-b1 { stop-color: var(--lavanda); }
+.hero__onda-b2 { stop-color: var(--marca-lavanda); }
+.hero__s { fill: var(--primaria); }
+.hero__i, .hero__ponto-i { fill: var(--marca-lavanda); }
+.hero__mk { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero__chip { position: absolute; z-index: 3; left: 0; bottom: 12%; display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 12px; border-radius: 999px; background: var(--branco); box-shadow: 0 24px 50px -26px rgb(0 52 61 / 0.55); font-size: 14px; line-height: 1.35; color: var(--muted); }
+.hero__chip strong { display: block; font-size: 15px; color: var(--profundo); }
+.hero__chip-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--papel-2); color: var(--primaria); }
+@media (hover: hover) { .hero__chip { transition: translate 0.45s var(--c-out); } .hero__chip:hover { translate: 0 -3px; } }
+
+/* índice ao pé do hero */
+.hero__indice { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, var(--larg)); margin: clamp(32px, 4vw, 56px) auto 0; border-top: 1px solid var(--linha); }
+.hero__indice a { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding-right: 16px; font-size: 15px; font-weight: 500; color: var(--tinta); }
+.hero__indice a + a { padding-left: 24px; border-left: 1px solid var(--linha); }
+.hero__indice span { font-size: 13px; color: var(--primaria); font-variant-numeric: tabular-nums; }
+.hero__indice a::after { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--primaria); transform: scaleX(0); transform-origin: left; transition: transform 0.55s var(--c-out); }
+.hero__indice a + a::after { left: 24px; }
+@media (hover: hover) { html:not(.rolando) .hero__indice a:hover::after { transform: scaleX(1); } }
+
+/* antes da entrada (só com JS e animação): tudo espera escondido; o hero.js tira a trava (a de 4 s do <head> também) */
+html.js:not(.pronto):not(.reduzido) .hero:not(.is-aberto) :is([data-hero], [data-hero-arte], .hero__titulo, .hero__fio) { visibility: hidden; }

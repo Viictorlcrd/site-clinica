@@ -1,0 +1,22 @@
+/* Rodapé: continua o petróleo do contato, com o slogan grande ao centro (sobe por marco) e os dados legais. */
+.rodape { background: var(--profundo); color: var(--claro-2); padding: 0 0 calc(32px + env(safe-area-inset-bottom)); font-size: 15px; }
+.rodape__topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-top: 56px; border-top: 1px solid var(--linha-clara); }
+.rodape__marca { display: flex; align-items: center; gap: 14px; color: var(--suave); }
+.rodape__logo { width: 48px; height: 48px; }
+.rodape__marca > span { display: grid; line-height: 1.15; }
+.rodape__nome-a { font-size: 13px; color: var(--claro-2); }
+.rodape__nome-b { font-size: 20px; font-weight: 600; color: var(--branco); letter-spacing: -0.02em; }
+.rodape__nav { display: flex; gap: 64px; }
+.rodape__nav ul { display: grid; gap: 4px; }
+.rodape__nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--branco); transition: color var(--t-s) var(--c-out); }
+@media (hover: hover) { .rodape__nav a:hover { color: var(--suave); } }
+
+.rodape__slogan { margin: clamp(56px, 8vw, 120px) 0 clamp(40px, 6vw, 80px); font-size: clamp(36px, 9.4vw, 148px); font-weight: 600; line-height: 0.98; letter-spacing: -0.055em; color: transparent; background: linear-gradient(100deg, var(--suave), var(--lavanda) 70%); -webkit-background-clip: text; background-clip: text; }
+.rodape__slogan .revela__txt { padding-bottom: 0.04em; color: transparent; background: inherit; -webkit-background-clip: text; background-clip: text; }
+
+.rodape__pe { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 64px; padding-top: 28px; border-top: 1px solid var(--linha-clara); }
+.rodape__legais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.rodape__legais dt { font-size: 13px; color: var(--suave); }
+.rodape__legais dd { color: var(--branco); }
+.rodape__redes { display: flex; gap: 20px; }
+.rodape__copy { align-self: end; justify-self: end; color: var(--claro-2); }
