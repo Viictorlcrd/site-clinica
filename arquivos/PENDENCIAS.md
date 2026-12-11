@@ -36,7 +36,7 @@
 
 ## Publicação
 
-- `netlify.toml` na raiz: build `npm run build`, publicação de `dist/`, Node 20.
+- Hospedagem na Vercel (decisão do usuário, 2026-12-11; a Netlify foi descartada). O `vercel.json` na raiz define framework Vite, build `npm run build` e publicação de `dist/`. Repositório: https://github.com/Viictorlcrd/site-clinica (branch `main`).
 - Ao ligar o domínio: preencha `CLINICA.url` em `src/config.js` e gere de novo. Isso liga o canonical, o sitemap e a foto na prévia do link do WhatsApp.
 
 ## Integrações não realizadas
