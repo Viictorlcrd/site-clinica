@@ -72,6 +72,7 @@ const compartilhar = () => ({
         ['og:image:alt', IMAGEM_PREVIA.alt],
       ].map(([p, v]) => `<meta property="${p}" content="${attr(v)}">`);
       tags.push('<meta name="twitter:card" content="summary_large_image">');
+      if (dominio) tags.push(`<link rel="canonical" href="${dominio}/${caminho}">`);
       return html.replace(/\s*<meta property="og:[^>]*>/g, '').replace('</title>', `</title>\n  ${tags.join('\n  ')}`);
     },
   },

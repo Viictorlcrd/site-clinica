@@ -20,3 +20,8 @@
 .rodape__legais dd { color: var(--branco); }
 .rodape__redes { display: flex; gap: 20px; }
 .rodape__copy { align-self: end; justify-self: end; color: var(--claro-2); }
+.rodape__credito { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--linha-clara); font-size: 14px; }
+.rodape__credito img { width: 32px; height: auto; }
+.rodape__credito a, .rodape__credito span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--branco); }
+.rodape__credito a { transition: color var(--t-s) var(--c-out); }
+@media (hover: hover) { .rodape__credito a:hover { color: var(--suave); } }

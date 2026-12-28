@@ -5,7 +5,7 @@
 // Roda sozinho antes do dev e do build (package.json: predev/prebuild). Uso manual: node scripts/paginas.mjs
 // Nunca edite os arquivos gerados à mão: altere os dados ou este script.
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
-import { CLINICA, CONVENIOS, FAQ, DEMO, falta } from '../src/config.js';
+import { CLINICA, CREDITO, CONVENIOS, FAQ, DEMO, falta } from '../src/config.js';
 import { ESPECIALIDADES } from '../src/dados/especialidades.js';
 import { PROFISSIONAIS } from '../src/dados/profissionais.js';
 
@@ -106,6 +106,8 @@ const legais = [
   ['Responsável técnico', reg.responsavelTecnico],
   ['Registro no CRM', reg.crmClinica],
 ].filter(([, v]) => temContato(v));
+const credito = `<img src="${esc(CREDITO.logo)}" width="147" height="93" alt="" loading="lazy" decoding="async">${esc(CREDITO.nome)}`;
+secao('rodape-credito', `<p class="rodape__credito">Feito por: ${falta(CREDITO.url) ? `<span>${credito}</span>` : `<a href="${esc(CREDITO.url)}" rel="noopener" target="_blank" aria-label="${esc(CREDITO.nome)} no Instagram (abre em nova aba)">${credito}</a>`}</p>`);
 secao('rodape-dados', `<dl class="rodape__legais">
 ${legais.map(([k, v]) => `  <div><dt>${k}</dt><dd>${valor(v)}</dd></div>`).join('\n')}
 </dl>
@@ -267,7 +269,8 @@ for (const [i, e] of ESPECIALIDADES.entries()) {
 const url = falta(CLINICA.url) ? '' : CLINICA.url.replace(/\/$/, '');
 writeFileSync('public/robots.txt', DEMO ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${url ? `Sitemap: ${url}/sitemap.xml\n` : ''}`);
 if (url) {
-  const urls = ['', 'agendamento.html', ...ESPECIALIDADES.map((e) => `especialidade/${e.slug}/`)];
+  const urls = ['', 'privacidade.html', // agendamento.html fica fora: é noindex
+    ...ESPECIALIDADES.map((e) => `especialidade/${e.slug}/`)];
   writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${url}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 

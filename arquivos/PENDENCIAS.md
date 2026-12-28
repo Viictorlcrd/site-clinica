@@ -31,13 +31,13 @@
 - [ ] Convênios aceitos e condições
 - [ ] Fotos profissionais autorizadas (fachada, recepção, consultórios). O consultório já foi enviado em 2026-12-09 e está na seção "A clínica" (`public/img/consultorio.webp`); faltam a fachada e a recepção.
 - [x] Aviso de privacidade completo (2026-12-11). A encarregada é a Dra. Isabel, pelo e-mail da clínica, como o usuário pediu. A base legal (LGPD art. 7º, V e art. 11, II, "f") e o texto sobre guarda foram redigidos por mim: vale uma leitura de advogado quando possível.
-- [ ] Domínio do site (para `CLINICA.url`, canonical e sitemap). Também é ele que liga a foto na prévia do link: o WhatsApp só mostra a imagem `public/img/compartilhar.jpg` (1200 × 630, feita em 2026-12-09) quando o endereço é completo. As tags Open Graph saem do plugin `compartilhar` em `vite.config.js`. Para trocar a imagem, mantenha o mesmo nome e o tamanho 1200 × 630.
+- [x] Domínio do site: santaizabelclinica.com.br (informado em 2026-12-28), já em `CLINICA.url`, no canonical e no sitemap. Também é ele que liga a foto na prévia do link: o WhatsApp só mostra a imagem `public/img/compartilhar.jpg` (1200 × 630, feita em 2026-12-09) quando o endereço é completo. As tags Open Graph saem do plugin `compartilhar` em `vite.config.js`. Para trocar a imagem, mantenha o mesmo nome e o tamanho 1200 × 630.
 - [x] Seção "Quem sou eu" (`src/sections/medica.html`, foto `public/img/dra-isabel.webp`), com a bio enviada pela clínica em 2026-12-09. Na revisão de publicidade médica, confirmar se as especializações citadas têm RQE no CRM-PA (o CFM só permite anunciar especialidade registrada) e como apresentar a atuação em terapias integrativas.
 
 ## Publicação
 
 - Hospedagem na Vercel (decisão do usuário, 2026-12-11; a Netlify foi descartada). O `vercel.json` na raiz define framework Vite, build `npm run build` e publicação de `dist/`. Repositório: https://github.com/Viictorlcrd/site-clinica (branch `main`).
-- Ao ligar o domínio: preencha `CLINICA.url` em `src/config.js` e gere de novo. Isso liga o canonical, o sitemap e a foto na prévia do link do WhatsApp.
+- Domínio em `CLINICA.url` desde 2026-12-28. Falta apontar o DNS do Registro.br para a Vercel (em 2026-12-28 ainda não respondia), com o endereço sem www como principal.
 
 ## Integrações não realizadas
 

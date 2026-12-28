@@ -17,7 +17,7 @@ export const CLINICA = {
   slogan: 'Cuidar é o que nos move.',
   valores: ['Acolhimento', 'Proximidade', 'Confiança', 'Humanização'],
   // url pública (canonical, sitemap): só quando o domínio for definido
-  url: PREENCHER,
+  url: 'https://santaizabelclinica.com.br', // informado pelo usuário em 2026-12-28
   // contato, endereço, horários e registros: informados pelo usuário em 2026-12-08
   contato: {
     telefone: '(99) 98132-0603', // exibição, ex.: '(00) 0000-0000'
@@ -57,6 +57,9 @@ export const CLINICA = {
     emailPrivacidade: 'clinicsantaizabel@gmail.com',
   },
 };
+
+// Crédito de quem fez o site, no pé do rodapé. url: o Instagram da loja; sem ela, o nome aparece sem link.
+export const CREDITO = { nome: "Becker's Tech", url: 'https://www.instagram.com/beckers_tech/', logo: 'img/beckers-tech.png' };
 
 // Convênios aceitos: lista vazia esconde a seção. Ex.: ['Convênio A', 'Convênio B']
 export const CONVENIOS = [];
