@@ -45,8 +45,6 @@ secao('opcoes-especialidades', ESPECIALIDADES.map((e) => `<label class="escolha"
   <span class="escolha__caixa">${icone(e.icone, 'escolha__ic')}<span class="escolha__nome">${esc(e.nome)}${e.valor ? `<small class="escolha__valor">${esc(e.valor)}</small>` : ''}</span></span>
 </label>`).join('\n'));
 
-secao('opcoes-select', ESPECIALIDADES.map((e) => `<option value="${e.slug}">${esc(e.nome)}</option>`).join('\n'));
-
 // ---------- FAQ ----------
 secao('faq', FAQ.map((f, i) => `<details class="faq__item" data-entra>
   <summary class="faq__pergunta" id="faq-p${i + 1}"><span>${esc(f.p)}</span><span class="faq__mais" aria-hidden="true"></span></summary>

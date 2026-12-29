@@ -37,7 +37,7 @@
 ## Publicação
 
 - Hospedagem na Vercel (decisão do usuário, 2026-12-11; a Netlify foi descartada). O `vercel.json` na raiz define framework Vite, build `npm run build` e publicação de `dist/`. Repositório: https://github.com/Viictorlcrd/site-clinica (branch `main`).
-- Domínio em `CLINICA.url` desde 2026-12-28. Falta apontar o DNS do Registro.br para a Vercel (em 2026-12-28 ainda não respondia), com o endereço sem www como principal.
+- Domínio no ar desde 2026-12-28: santaizabelclinica.com.br (sem www é o principal; o www redireciona), com HTTPS. DNS no Registro.br, em modo avançado, apontando para a Vercel.
 
 ## Integrações não realizadas
 

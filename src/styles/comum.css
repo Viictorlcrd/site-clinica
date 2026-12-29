@@ -76,3 +76,22 @@ html.reduzido [data-entra] { opacity: 1 !important; transform: none !important; 
 .campo__select { position: relative; display: block; }
 .campo__select select { appearance: none; padding-right: 48px; cursor: pointer; }
 .campo__select::after { content: ''; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; border-right: 1.5px solid var(--tinta); border-bottom: 1.5px solid var(--tinta); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+/* escolhas de especialidade: cartões grandes com ícone e marcador (página de agendamento e painel) */
+.escolhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.escolha { position: relative; cursor: pointer; }
+.escolha { display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* o campo cobre o cartão inteiro: qualquer toque marca */
+.escolha input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.escolha__caixa { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 16px; border: 1px solid var(--linha-forte); border-radius: 18px; background: var(--branco); transition: border-color var(--t-s) var(--c-out), background-color var(--t-s) var(--c-out), box-shadow var(--t-s) var(--c-out); }
+.escolha__ic { display: grid; place-items: center; width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--papel-2); color: var(--primaria); transition: background-color var(--t-s) var(--c-out), color var(--t-s) var(--c-out); }
+.escolha__nome { display: grid; gap: 2px; font-size: 16px; font-weight: 500; line-height: 1.3; }
+.escolha__valor { font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .escolha:hover .escolha__caixa { border-color: var(--primaria); } }
+.escolha input:checked + .escolha__caixa { border-color: var(--primaria); background: color-mix(in srgb, var(--suave) 22%, var(--branco)); box-shadow: inset 0 0 0 1px var(--primaria); }
+.escolha input:checked + .escolha__caixa .escolha__ic { background: var(--primaria); color: var(--branco); }
+.escolha input:focus-visible + .escolha__caixa { outline: 2px solid var(--primaria); outline-offset: 3px; }
+.escolha input[aria-invalid='true'] + .escolha__caixa { border-color: var(--erro); }
+.escolha__caixa::after { content: ''; flex: none; width: 24px; height: 24px; margin-left: auto; border: 2px solid var(--muted); border-radius: 50%; background: var(--branco); transition: border-color var(--t-s) var(--c-out), border-width var(--t-s) var(--c-out); }
+.escolha input:checked + .escolha__caixa::after { border-width: 8px; border-color: var(--primaria); }
+.escolha__ic { flex: none; }

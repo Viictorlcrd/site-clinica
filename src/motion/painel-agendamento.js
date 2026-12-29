@@ -10,6 +10,12 @@ export function painelAgendamento() {
   if (!d || typeof d.showModal !== 'function') return;
   const caixa = d.querySelector('.painel__caixa');
   const form = d.querySelector('[data-painel-form]');
+  const erro = d.querySelector('#erro-painel');
+  const opcoes = [...form.querySelectorAll('input[name="especialidade"]')];
+  const marcaErro = (msg) => {
+    erro.textContent = msg;
+    opcoes.forEach((o) => (msg ? o.setAttribute('aria-invalid', 'true') : o.removeAttribute('aria-invalid')));
+  };
   let quem = null, fechando = false;
 
   const abre = (origem) => {
@@ -18,7 +24,7 @@ export function painelAgendamento() {
     trava();
     requestAnimationFrame(() => d.classList.add('is-aberto'));
     if (!REDUZIDO) gsap.fromTo(caixa, { xPercent: 100 }, { xPercent: 0, duration: 0.75, ease: 'n-out' });
-    form.querySelector('select')?.focus();
+    d.querySelector('.painel__titulo').focus({ preventScroll: true });
   };
   const fecha = () => {
     if (fechando || !d.open) return;
@@ -40,12 +46,12 @@ export function painelAgendamento() {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-fecha-painel]')) fecha(); });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const sel = form.querySelector('select');
-    if (!sel.value) { sel.setAttribute('aria-invalid', 'true'); sel.focus(); return; }
+    const marcada = opcoes.find((o) => o.checked);
+    if (!marcada) { marcaErro('Escolha uma consulta para continuar.'); opcoes[0].focus(); return; }
     const url = new URL(form.getAttribute('action'), location.href);
-    url.searchParams.set('especialidade', sel.value);
+    url.searchParams.set('especialidade', marcada.value);
     const r = form.querySelector('button').getBoundingClientRect();
     passar(url.href, 'Agendamento', r.left + r.width / 2, r.top + r.height / 2);
   });
-  form.querySelector('select').addEventListener('change', (e) => e.target.removeAttribute('aria-invalid'));
+  form.addEventListener('change', () => marcaErro(''));
 }

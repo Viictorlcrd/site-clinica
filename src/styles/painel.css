@@ -12,3 +12,5 @@
 .painel__form { display: grid; gap: 16px; margin-top: 8px; }
 .painel__form .botao { width: 100%; justify-content: space-between; }
 .painel__completo { justify-self: start; font-size: 15px; }
+.painel__titulo:focus { outline: none; }
+.painel__form .escolhas { grid-template-columns: 1fr; }
